@@ -74,8 +74,3 @@ The register spec files loop over the groups, so adding an entry to `users.json`
 |----------|-----------|
 | Register | each entry in the `invalid` group is rejected: short/long name, wrong-format/impossible/future date of birth, short password or one missing uppercase/number/special character, malformed emails, non-numeric/short/long phone |
 | Login    | wrong password, unregistered user, empty fields |
-
-## Notes
-
-- The target site is a public demo; it can be slow or reject heavy parallel load.
-- Register failure tests check that the user stays on the register page. They don't check which error message is shown.
