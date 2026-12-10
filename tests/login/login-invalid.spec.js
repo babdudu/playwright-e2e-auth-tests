@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { register, login } from '../actions.js';
+import { register, login, openLoginPage } from '../actions.js';
 import { validUser } from '../fakeUser.js';
 
 const loginError = (page) => page.locator('[data-test="login-error"]');
@@ -21,7 +21,7 @@ test('login rejects an unregistered user', async ({ page }) => {
 });
 
 test('login rejects empty fields', async ({ page }) => {
-  await page.goto('/auth/login');
+  await openLoginPage(page);
   await page.locator('[data-test="login-submit"]').click();
   await expect(page).toHaveURL(/auth\/login/);
 });

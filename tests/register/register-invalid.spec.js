@@ -11,12 +11,17 @@ for (const name of Object.keys(users.invalid)) {
   });
 }
 
+// Needs two signups, so it can't be a single entry in users.json
 test('register rejects an email that is already registered', async ({ page }) => {
   const user = validUser();
 
   await register(page, user);                      // first signup works
   await expect(page).toHaveURL(/auth\/login/);     // wait until it finished
 
-  await register(page, user);                      // same email again
-  await expect(page).toHaveURL(/auth\/register/);  // rejected: still on the form
+  // go back to the form the way a user would: via the link on the login page
+  await page.locator('[data-test="register-link"]').click();
+  await register(page, user, { navigate: false });     // same email again
+
+  await expect(page.locator('[data-test="register-error"]')).toContainText('already exists');
+  await expect(page).toHaveURL(/auth\/register/);
 });

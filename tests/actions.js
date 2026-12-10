@@ -1,5 +1,24 @@
-export async function register(page, user) {
-  await page.goto('/auth/register');
+async function openNavItem(page, item) {
+  await item.waitFor({ state: 'attached' }); // wait for the page to render the nav
+  if (!(await item.isVisible())) {
+    await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  }
+}
+
+
+export async function openLoginPage(page) {
+  await page.goto('/');
+  const signIn = page.locator('[data-test="nav-sign-in"]');
+  await openNavItem(page, signIn);
+  await signIn.click();
+}
+
+// Home page -> "Sign in" -> "Register your account". Pass { navigate: false } if already on the form.
+export async function register(page, user, { navigate = true } = {}) {
+  if (navigate) {
+    await openLoginPage(page);
+    await page.locator('[data-test="register-link"]').click();
+  }
   await page.locator('[data-test="first-name"]').fill(user.firstName);
   await page.locator('[data-test="last-name"]').fill(user.lastName);
   await page.locator('[data-test="dob"]').fill(user.dob);
@@ -15,8 +34,9 @@ export async function register(page, user) {
   await page.locator('[data-test="register-submit"]').click();
 }
 
+// Home page -> "Sign in", unless already on the login page
 export async function login(page, email, password) {
-  await page.goto('/auth/login');
+  if (!page.url().includes('/auth/login')) await openLoginPage(page);
   await page.locator('[data-test="email"]').fill(email);
   await page.locator('[data-test="password"]').fill(password);
   await page.locator('[data-test="login-submit"]').click();
