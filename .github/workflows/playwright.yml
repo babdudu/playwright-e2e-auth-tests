@@ -6,8 +6,14 @@ on:
     branches: [ main, master ]
 jobs:
   test:
+    name: ${{ matrix.suite }} tests
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false   # keep running the other suites if one fails
+      max-parallel: 1    # one suite at a time, so the demo site is not overloaded
+      matrix:
+        suite: [register, login, logout, flow]
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -17,11 +23,11 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
+    - name: Run ${{ matrix.suite }} tests
+      run: npx playwright test tests/${{ matrix.suite }}
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
-        name: playwright-report
+        name: playwright-report-${{ matrix.suite }}
         path: playwright-report/
         retention-days: 30

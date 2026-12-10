@@ -23,6 +23,12 @@ export async function login(page, email, password) {
 }
 
 export async function logout(page) {
-  await page.locator('[data-test="nav-menu"]').click();
+  const userMenu = page.locator('[data-test="nav-menu"]');
+  await userMenu.waitFor({ state: 'attached' }); // wait for the page to render the logged-in menu
+  // On small screens the menu is collapsed behind a hamburger button
+  if (!(await userMenu.isVisible())) {
+    await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  }
+  await userMenu.click();
   await page.locator('[data-test="nav-sign-out"]').click();
 }
