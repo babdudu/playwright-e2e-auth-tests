@@ -21,7 +21,7 @@ test('login rejects an unregistered user', async ({ page }) => {
 });
 
 test('login rejects empty fields', async ({ page }) => {
-  await page.goto('/auth/login', { waitUntil: 'domcontentloaded' });
+  await page.goto('/auth/login');
   await page.locator('[data-test="login-submit"]').click();
   await expect(page).toHaveURL(/auth\/login/);
 });
