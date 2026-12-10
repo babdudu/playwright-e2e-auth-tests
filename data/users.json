@@ -1,0 +1,93 @@
+{
+  "valid": {
+    "base": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "dob": "1995-05-10",
+      "country": "US",
+      "postalCode": "10001",
+      "houseNumber": "42",
+      "street": "Test Street",
+      "city": "New York",
+      "state": "NY",
+      "phone": "5551234567",
+      "password": "Zq7#vLm!x9Kp2r"
+    },
+    "emailWithPlus": {
+      "email": "john+tag.{id}@example.com"
+    },
+    "emailWithDash": {
+      "email": "john-doe.{id}@example.com"
+    },
+    "emailWithUnderscore": {
+      "email": "john_doe.{id}@example.com"
+    },
+    "emailSubdomain": {
+      "email": "john.{id}@mail.example.com"
+    },
+    "emailUppercase": {
+      "email": "JOHN.DOE.{id}@EXAMPLE.COM"
+    },
+    "emailNumericUser": {
+      "email": "{id}@example.com"
+    }
+  },
+  "invalid": {
+    "shortName": {
+      "firstName": "A",
+      "lastName": "B"
+    },
+    "longName": {
+      "firstName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "lastName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "dobWrongFormat": {
+      "dob": "10-05-1995"
+    },
+    "dobImpossibleDate": {
+      "dob": "1995-13-45"
+    },
+    "dobFuture": {
+      "dob": "2999-01-01"
+    },
+    "passwordTooShort": {
+      "password": "Ab1!"
+    },
+    "passwordNoUppercase": {
+      "password": "zq7#vlm!x9kp2r"
+    },
+    "passwordNoNumber": {
+      "password": "Zq#vLm!xKpRt"
+    },
+    "passwordNoSpecial": {
+      "password": "Zq7vLmx9Kp2r"
+    },
+    "emailNoAtSign": {
+      "email": "johndoe.example.com"
+    },
+    "emailNoDomain": {
+      "email": "john@"
+    },
+    "emailNoUsername": {
+      "email": "@example.com"
+    },
+    "emailDoubleAt": {
+      "email": "john@@example.com"
+    },
+    "emailNoTld": {
+      "email": "john@example"
+    },
+    "phoneLetters": {
+      "phone": "abcdefghij"
+    },
+    "phoneTooShort": {
+      "phone": "123"
+    },
+    "phoneTooLong": {
+      "phone": "5551234567890123456789"
+    },
+    "emailWithSpaces": {
+      "email": "john doe@example.com"
+    }
+  }
+}
