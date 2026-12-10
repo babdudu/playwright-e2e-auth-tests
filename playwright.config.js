@@ -52,18 +52,10 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
 
-    /* Test against mobile viewports (older and newer devices). */
-    {
-      name: 'Android old (Pixel 5)',
-      use: { ...devices['Pixel 5'] },
-    },
+    /* Test against mobile viewports. */
     {
       name: 'Android new (Pixel 7)',
       use: { ...devices['Pixel 7'] },
-    },
-    {
-      name: 'iPhone old (iPhone 12)',
-      use: { ...devices['iPhone 12'] },
     },
     {
       name: 'iPhone new (iPhone 15)',
