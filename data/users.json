@@ -33,6 +33,42 @@
     }
   },
   "invalid": {
+    "firstNameEmpty": {
+      "firstName": ""
+    },
+    "lastNameEmpty": {
+      "lastName": ""
+    },
+    "dobEmpty": {
+      "dob": ""
+    },
+    "countryEmpty": {
+      "country": ""
+    },
+    "postalCodeEmpty": {
+      "postalCode": ""
+    },
+    "houseNumberEmpty": {
+      "houseNumber": ""
+    },
+    "streetEmpty": {
+      "street": ""
+    },
+    "cityEmpty": {
+      "city": ""
+    },
+    "stateEmpty": {
+      "state": ""
+    },
+    "phoneEmpty": {
+      "phone": ""
+    },
+    "emailEmpty": {
+      "email": ""
+    },
+    "passwordEmpty": {
+      "password": ""
+    },
     "shortName": {
       "firstName": "A",
       "lastName": "B"

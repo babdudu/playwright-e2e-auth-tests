@@ -3,7 +3,7 @@ export async function register(page, user) {
   await page.locator('[data-test="first-name"]').fill(user.firstName);
   await page.locator('[data-test="last-name"]').fill(user.lastName);
   await page.locator('[data-test="dob"]').fill(user.dob);
-  await page.locator('[data-test="country"]').selectOption(user.country);
+  if (user.country) await page.locator('[data-test="country"]').selectOption(user.country); // empty = leave the placeholder
   await page.locator('[data-test="postal_code"]').fill(user.postalCode);
   await page.locator('[data-test="house_number"]').fill(user.houseNumber);
   await page.locator('[data-test="street"]').fill(user.street);
