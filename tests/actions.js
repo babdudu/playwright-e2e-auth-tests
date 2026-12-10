@@ -1,5 +1,5 @@
 export async function register(page, user) {
-  await page.goto('/auth/register');
+  await page.goto('/auth/register', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-test="first-name"]').fill(user.firstName);
   await page.locator('[data-test="last-name"]').fill(user.lastName);
   await page.locator('[data-test="dob"]').fill(user.dob);
@@ -16,7 +16,7 @@ export async function register(page, user) {
 }
 
 export async function login(page, email, password) {
-  await page.goto('/auth/login');
+  await page.goto('/auth/login', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-test="email"]').fill(email);
   await page.locator('[data-test="password"]').fill(password);
   await page.locator('[data-test="login-submit"]').click();

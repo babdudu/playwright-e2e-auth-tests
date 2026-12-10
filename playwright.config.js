@@ -19,7 +19,7 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* The demo site is slow under load, so allow more time per test */
-  timeout: 30_000,
+  timeout: 60_000,
   /* Retry failed tests (the site sometimes responds slowly) */
   retries: process.env.CI ? 2 : 1,
   /* Few parallel workers so we don't overload the demo site */
