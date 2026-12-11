@@ -36,9 +36,10 @@ export async function register(page, user, { navigate = true } = {}) {
   await page.locator('[data-test="register-submit"]').click();
 }
 
-// Home page -> "Sign in", unless already on the login page
+// Home page -> "Sign in". Always starts from a fresh page load, even right after a signup,
+// because on CI the page left behind by a signup sometimes doesn't show the login form.
 export async function login(page, email, password) {
-  if (!page.url().includes('/auth/login')) await openLoginPage(page);
+  await openLoginPage(page);
   await page.locator('[data-test="email"]').fill(email);
   await page.locator('[data-test="password"]').fill(password);
   await page.locator('[data-test="login-submit"]').click();
