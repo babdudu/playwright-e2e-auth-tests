@@ -6,16 +6,61 @@ on:
     branches: [ main, master ]
 jobs:
   test:
-    name: ${{ matrix.suite }} tests
     timeout-minutes: 60
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false   # keep running the other suites if one fails
-      max-parallel: 1    # one suite at a time, so the demo site is not overloaded
-      matrix:
-        suite: [register, login, logout, flow]
+    runs-on: ubuntu-22.04
+    env:
+      SPRINT: sprint5
+      DISABLE_LOGGING: "true"
+      # The tests run against our own copy of the shop (started below), not the public site
+      BASE_URL: http://localhost:4200
     steps:
     - uses: actions/checkout@v4
+
+    # ---- Start the app under test (Practice Software Testing) in Docker ----
+    - name: Get the shop source
+      uses: actions/checkout@v4
+      with:
+        repository: testsmith-io/practice-software-testing
+        path: shop
+    # The shop's "web" image is built for ARM only, so the x86 runner needs emulation to run it
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@v3
+      with:
+        platforms: arm64
+    - name: Start the shop (Docker)
+      working-directory: shop
+      run: docker compose -f docker-compose.prod.yml up -d --pull missing mariadb laravel-api angular-ui web
+    - name: Wait for the database
+      working-directory: shop
+      run: |
+        for i in $(seq 1 30); do
+          if docker compose -f docker-compose.prod.yml exec -T mariadb mysqladmin ping -h localhost -u root -proot --silent; then
+            echo "Database is ready"
+            exit 0
+          fi
+          echo "Attempt $i/30 - database not ready, waiting 2s"
+          sleep 2
+        done
+        docker compose -f docker-compose.prod.yml logs
+        exit 1
+    - name: Seed the database
+      working-directory: shop
+      run: docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:refresh --seed
+    - name: Wait for the shop UI
+      working-directory: shop
+      run: |
+        for i in $(seq 1 60); do
+          if curl -s -o /dev/null -w "%{http_code}" http://localhost:4200 | grep -q "200"; then
+            echo "UI is ready"
+            exit 0
+          fi
+          echo "Attempt $i/60 - UI not ready, waiting 5s"
+          sleep 5
+        done
+        docker compose -f docker-compose.prod.yml logs
+        exit 1
+
+    # ---- Run the tests ----
     - uses: actions/setup-node@v4
       with:
         node-version: lts/*
@@ -23,11 +68,35 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
-    - name: Run ${{ matrix.suite }} tests
-      run: npx playwright test tests/${{ matrix.suite }} --project=chromium
+
+    # One step per suite, so each shows its own result. All of them run even if one fails.
+    - name: Register tests
+      env:
+        REPORT_DIR: playwright-report/register
+      run: npx playwright test tests/register --project=chromium --output=test-results/register
+    - name: Login tests
+      if: ${{ !cancelled() }}
+      env:
+        REPORT_DIR: playwright-report/login
+      run: npx playwright test tests/login --project=chromium --output=test-results/login
+    - name: Logout tests
+      if: ${{ !cancelled() }}
+      env:
+        REPORT_DIR: playwright-report/logout
+      run: npx playwright test tests/logout --project=chromium --output=test-results/logout
+    - name: Flow tests
+      if: ${{ !cancelled() }}
+      env:
+        REPORT_DIR: playwright-report/flow
+      run: npx playwright test tests/flow --project=chromium --output=test-results/flow
+
+    - name: Show shop logs (on failure)
+      if: failure()
+      working-directory: shop
+      run: docker compose -f docker-compose.prod.yml logs --tail=100
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
-        name: playwright-report-${{ matrix.suite }}
+        name: playwright-report
         path: playwright-report/
         retention-days: 30

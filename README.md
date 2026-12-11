@@ -77,27 +77,22 @@ The register spec files loop over the groups, so adding an entry to `users.json`
 
 ## CI/CD
 
-`.github/workflows/playwright.yml` runs on every push and pull request to `main`.
-It starts one job per suite (register, login, logout, flow), each on a fresh
-Ubuntu runner:
+`.github/workflows/playwright.yml` runs on every push and pull request to `main`,
+on a fresh Ubuntu runner:
 
-1. check out the code and install Node and dependencies (`npm ci`)
-2. install Chromium (`npx playwright install --with-deps chromium`)
-3. run that suite on Chromium
-4. upload the HTML report (with traces) as an artifact
+1. check out this repo, and check out the open-source Practice Software Testing shop next to it
+2. start the shop with Docker (`docker-compose.prod.yml`), wait for the database, and seed it
+3. wait until the shop UI answers on `http://localhost:4200`
+4. install Node, dependencies and Chromium
+5. run the register, login, logout and flow suites as separate steps against the local shop
+6. upload the HTML reports (with traces) as an artifact
+
+The tests point at the local shop through the `BASE_URL` environment variable
+(`playwright.config.js` falls back to the public site when it isn't set).
+
+**Why the app is started in CI.** The public demo site shows a bot-check page to
+GitHub's runners, which made tests time out. Running our own copy of the shop
+inside the pipeline removes that dependency, and the database is freshly seeded on every run.
 
 A failing test fails the check, so branch protection can block a merge until it passes.
-
-**CI runs Chromium only; a local run covers every browser.** The demo site can show
-a bot-check page to GitHub's runners when they send many requests, which makes
-tests time out, so CI uses a single browser to keep the traffic down. The other
-browsers and the mobile devices run locally:
-
-```bash
-npx playwright test                       # all browsers and mobile devices
-npx playwright test --project=chromium    # what CI runs
-```
-
-If CI tests time out because of the bot check, rerun the failed jobs. To make CI
-fully reliable, run the app itself in the workflow (for example with Docker) so
-the tests don't depend on a public site.
+CI runs Chromium only; run `npx playwright test` locally to cover every browser and the mobile devices.
