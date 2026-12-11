@@ -47,7 +47,13 @@ export async function login(page, email, password) {
 
 export async function logout(page) {
   const userMenu = page.locator('[data-test="nav-menu"]');
-  await userMenu.waitFor({ state: 'attached' }); // wait for the page to render the logged-in menu
+  // Wait for the page to render the logged-in menu
+  try {
+    await userMenu.waitFor({ state: 'attached', timeout: 10_000 });
+  } catch {
+    await page.reload();
+    await userMenu.waitFor({ state: 'attached' });
+  }
   // On small screens the menu is collapsed behind a hamburger button
   if (!(await userMenu.isVisible())) {
     await page.getByRole('button', { name: 'Toggle navigation' }).click();
