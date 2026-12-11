@@ -83,8 +83,10 @@ on a fresh Ubuntu runner:
 1. check out this repo, and check out the open-source Practice Software Testing shop next to it
 2. start the shop with Docker (`docker-compose.prod.yml`), wait for the database, and seed it
 3. wait until the shop UI answers on `http://localhost:4200`
-4. install Node, dependencies and Chromium
-5. run the register, login, logout and flow suites as separate steps against the local shop
+4. install Node, dependencies and the Playwright browsers (Chromium, Firefox, WebKit)
+5. run the register, login, logout and flow suites as separate steps against the local shop,
+   on every project in `playwright.config.js` (desktop Chromium, Firefox and WebKit, plus
+   Pixel 7 and iPhone 15 mobile emulation)
 6. upload the HTML reports (with traces) as an artifact
 
 The tests point at the local shop through the `BASE_URL` environment variable
@@ -95,4 +97,4 @@ GitHub's runners, which made tests time out. Running our own copy of the shop
 inside the pipeline removes that dependency, and the database is freshly seeded on every run.
 
 A failing test fails the check, so branch protection can block a merge until it passes.
-CI runs Chromium only; run `npx playwright test` locally to cover every browser and the mobile devices.
+The same command, `npx playwright test`, runs the whole suite locally on all browsers and mobile devices.

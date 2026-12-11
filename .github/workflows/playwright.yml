@@ -67,28 +67,28 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps chromium
+      run: npx playwright install --with-deps
 
     # One step per suite, so each shows its own result. All of them run even if one fails.
     - name: Register tests
       env:
         REPORT_DIR: playwright-report/register
-      run: npx playwright test tests/register --project=chromium --output=test-results/register
+      run: npx playwright test tests/register --output=test-results/register
     - name: Login tests
       if: ${{ !cancelled() }}
       env:
         REPORT_DIR: playwright-report/login
-      run: npx playwright test tests/login --project=chromium --output=test-results/login
+      run: npx playwright test tests/login --output=test-results/login
     - name: Logout tests
       if: ${{ !cancelled() }}
       env:
         REPORT_DIR: playwright-report/logout
-      run: npx playwright test tests/logout --project=chromium --output=test-results/logout
+      run: npx playwright test tests/logout --output=test-results/logout
     - name: Flow tests
       if: ${{ !cancelled() }}
       env:
         REPORT_DIR: playwright-report/flow
-      run: npx playwright test tests/flow --project=chromium --output=test-results/flow
+      run: npx playwright test tests/flow --output=test-results/flow
 
     - name: Show shop logs (on failure)
       if: failure()
