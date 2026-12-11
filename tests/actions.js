@@ -7,6 +7,8 @@ async function openNavItem(page, item) {
 
 
 export async function openLoginPage(page) {
+  // On CI, pause between tests so we don't send requests in rapid bursts to the demo site
+  if (process.env.CI) await page.waitForTimeout(3000);
   await page.goto('/');
   const signIn = page.locator('[data-test="nav-sign-in"]');
   await openNavItem(page, signIn);

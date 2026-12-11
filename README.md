@@ -83,20 +83,21 @@ Ubuntu runner:
 
 1. check out the code and install Node and dependencies (`npm ci`)
 2. install Chromium (`npx playwright install --with-deps chromium`)
-3. run that suite on Chromium, skipping tests tagged `@full`
+3. run that suite on Chromium
 4. upload the HTML report (with traces) as an artifact
 
 A failing test fails the check, so branch protection can block a merge until it passes.
 
-**CI runs a smaller set than a local run.** The demo site shows a bot-check page
-to GitHub's runners when they send many requests, which makes tests time out.
-So CI runs only the core tests on Chromium. The 30 invalid-register cases
-(tagged `@full`) and the other browsers and mobile devices run locally:
+**CI runs Chromium only; a local run covers every browser.** The demo site can show
+a bot-check page to GitHub's runners when they send many requests, which makes
+tests time out, so CI uses a single browser to keep the traffic down. The other
+browsers and the mobile devices run locally:
 
 ```bash
-npx playwright test                         # everything: all browsers, mobile, @full cases
-npx playwright test --grep-invert "@full"   # what CI runs (add --project=chromium)
+npx playwright test                       # all browsers and mobile devices
+npx playwright test --project=chromium    # what CI runs
 ```
 
-To run the full suite in CI as well, run the app itself in the workflow
-(for example with Docker) so the tests don't depend on a public site.
+If CI tests time out because of the bot check, rerun the failed jobs. To make CI
+fully reliable, run the app itself in the workflow (for example with Docker) so
+the tests don't depend on a public site.
