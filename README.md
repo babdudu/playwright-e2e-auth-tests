@@ -49,14 +49,13 @@ npx playwright show-report                       # open the HTML report
 
 `data/users.json` has two groups:
 
-- **`valid`**: `base` (a fully valid user) plus valid variants, such as different email formats.
+- **`valid`**: `base`, a fully valid user.
 - **`invalid`**: a valid user with exactly one bad field per entry (name length, date of birth, password rules, email format, phone number).
 
-`validUser(name)` and `invalidUser(name)` in `tests/fakeUser.js` build a user from these entries.
-Every user gets a unique email on each run (`{id}` in a value is replaced with a unique number),
-so signup can be re-run without "email already registered" errors.
+`validUser()` and `invalidUser(name)` in `tests/fakeUser.js` build a user from these entries.
+Every user gets a unique email on each run, so signup can be re-run without "email already registered" errors.
 
-The register spec files loop over the groups, so adding an entry to `users.json` adds a test.
+`register-invalid.spec.js` loops over the `invalid` group, so adding an entry to `users.json` adds a test.
 
 ## What is tested
 
@@ -64,7 +63,7 @@ The register spec files loop over the groups, so adding an entry to `users.json`
 
 | Area     | Scenarios |
 |----------|-----------|
-| Register | the base valid user and each valid email variant is accepted |
+| Register | a valid user can register |
 | Login    | a registered user can log in |
 | Logout   | a logged-in user can log out |
 

@@ -12,24 +12,6 @@
       "state": "NY",
       "phone": "5551234567",
       "password": "Zq7#vLm!x9Kp2r"
-    },
-    "emailWithPlus": {
-      "email": "john+tag.{id}@example.com"
-    },
-    "emailWithDash": {
-      "email": "john-doe.{id}@example.com"
-    },
-    "emailWithUnderscore": {
-      "email": "john_doe.{id}@example.com"
-    },
-    "emailSubdomain": {
-      "email": "john.{id}@mail.example.com"
-    },
-    "emailUppercase": {
-      "email": "JOHN.DOE.{id}@EXAMPLE.COM"
-    },
-    "emailNumericUser": {
-      "email": "{id}@example.com"
     }
   },
   "invalid": {

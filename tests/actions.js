@@ -5,7 +5,6 @@ async function openNavItem(page, item) {
   }
 }
 
-
 export async function openLoginPage(page) {
   await page.goto('/');
   const signIn = page.locator('[data-test="nav-sign-in"]');
@@ -13,12 +12,10 @@ export async function openLoginPage(page) {
   await signIn.click();
 }
 
-// Home page -> "Sign in" -> "Register your account". Pass { navigate: false } if already on the form.
-export async function register(page, user, { navigate = true } = {}) {
-  if (navigate) {
-    await openLoginPage(page);
-    await page.locator('[data-test="register-link"]').click();
-  }
+// Home page -> "Sign in" -> "Register your account"
+export async function register(page, user) {
+  await openLoginPage(page);
+  await page.locator('[data-test="register-link"]').click();
   await page.locator('[data-test="first-name"]').fill(user.firstName);
   await page.locator('[data-test="last-name"]').fill(user.lastName);
   await page.locator('[data-test="dob"]').fill(user.dob);

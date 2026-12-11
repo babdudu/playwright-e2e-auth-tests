@@ -14,7 +14,7 @@ test('login rejects a wrong password', async ({ page }) => {
 });
 
 test('login rejects an unregistered user', async ({ page }) => {
-  const ghost = validUser(); 
+  const ghost = validUser(); // never registered
   await login(page, ghost.email, ghost.password);
   await expect(loginError(page)).toBeVisible();
   await expect(page).toHaveURL(/auth\/login/);

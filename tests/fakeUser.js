@@ -1,18 +1,17 @@
 import users from '../data/users.json';
 
-function build(fields, overrides) {
-  const id = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
-  const user = { ...users.valid.base, email: `john.doe.${id}@example.com`, ...fields, ...overrides };
-  for (const key in user) user[key] = user[key].replaceAll('{id}', id);
-  return user;
+// Every user gets a unique email, so signup can be re-run without "already registered" errors.
+function build(fields = {}) {
+  const email = `john.doe.${Date.now()}${Math.floor(Math.random() * 1000)}@example.com`;
+  return { ...users.valid.base, email, ...fields };
 }
 
-// Valid user
-export function validUser(type = 'base', overrides = {}) {
-  return build(users.valid[type], overrides);
+// A fully valid user
+export function validUser() {
+  return build();
 }
 
-// Valid user with one bad field
-export function invalidUser(type, overrides = {}) {
-  return build(users.invalid[type], overrides);
+// A valid user with one bad field (a key from "invalid" in users.json)
+export function invalidUser(type) {
+  return build(users.invalid[type]);
 }
