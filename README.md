@@ -74,3 +74,29 @@ The register spec files loop over the groups, so adding an entry to `users.json`
 |----------|-----------|
 | Register | each entry in the `invalid` group is rejected: short/long name, wrong-format/impossible/future date of birth, short password or one missing uppercase/number/special character, malformed emails, non-numeric/short/long phone |
 | Login    | wrong password, unregistered user, empty fields |
+
+## CI/CD
+
+`.github/workflows/playwright.yml` runs on every push and pull request to `main`.
+It starts one job per suite (register, login, logout, flow), each on a fresh
+Ubuntu runner:
+
+1. check out the code and install Node and dependencies (`npm ci`)
+2. install Chromium (`npx playwright install --with-deps chromium`)
+3. run that suite on Chromium, skipping tests tagged `@full`
+4. upload the HTML report (with traces) as an artifact
+
+A failing test fails the check, so branch protection can block a merge until it passes.
+
+**CI runs a smaller set than a local run.** The demo site shows a bot-check page
+to GitHub's runners when they send many requests, which makes tests time out.
+So CI runs only the core tests on Chromium. The 30 invalid-register cases
+(tagged `@full`) and the other browsers and mobile devices run locally:
+
+```bash
+npx playwright test                         # everything: all browsers, mobile, @full cases
+npx playwright test --grep-invert "@full"   # what CI runs (add --project=chromium)
+```
+
+To run the full suite in CI as well, run the app itself in the workflow
+(for example with Docker) so the tests don't depend on a public site.

@@ -22,9 +22,9 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      run: npx playwright install --with-deps chromium
     - name: Run ${{ matrix.suite }} tests
-      run: npx playwright test tests/${{ matrix.suite }}
+      run: npx playwright test tests/${{ matrix.suite }} --project=chromium --grep-invert "@full"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
