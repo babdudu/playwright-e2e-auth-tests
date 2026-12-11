@@ -7,9 +7,6 @@ async function openNavItem(page, item) {
 
 
 export async function openLoginPage(page) {
-  // Against the public demo site on CI, pause between tests so we don't send bursts of requests.
-  // Not needed when BASE_URL points at our own copy of the shop.
-  if (process.env.CI && !process.env.BASE_URL) await page.waitForTimeout(3000);
   await page.goto('/');
   const signIn = page.locator('[data-test="nav-sign-in"]');
   await openNavItem(page, signIn);
@@ -37,8 +34,7 @@ export async function register(page, user, { navigate = true } = {}) {
   await page.locator('[data-test="register-submit"]').click();
 }
 
-// Home page -> "Sign in". Always starts from a fresh page load, even right after a signup,
-// because on CI the page left behind by a signup sometimes doesn't show the login form.
+// Home page -> "Sign in", like a returning user
 export async function login(page, email, password) {
   await openLoginPage(page);
   await page.locator('[data-test="email"]').fill(email);
@@ -48,13 +44,7 @@ export async function login(page, email, password) {
 
 export async function logout(page) {
   const userMenu = page.locator('[data-test="nav-menu"]');
-  // Wait for the page to render the logged-in menu
-  try {
-    await userMenu.waitFor({ state: 'attached', timeout: 10_000 });
-  } catch {
-    await page.reload();
-    await userMenu.waitFor({ state: 'attached' });
-  }
+  await userMenu.waitFor({ state: 'attached' }); // wait for the page to render the logged-in menu
   // On small screens the menu is collapsed behind a hamburger button
   if (!(await userMenu.isVisible())) {
     await page.getByRole('button', { name: 'Toggle navigation' }).click();
