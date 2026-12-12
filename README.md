@@ -59,6 +59,8 @@ Every user gets a unique email on each run, so signup can be re-run without "ema
 
 ## What is tested
 
+Every test case, with its data and expected result, is listed in [docs/TEST_CASES.md](docs/TEST_CASES.md).
+
 ### Success scenarios (the app should accept the action)
 
 | Area     | Scenarios |
