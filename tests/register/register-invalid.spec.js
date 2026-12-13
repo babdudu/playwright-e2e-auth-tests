@@ -3,7 +3,7 @@ import users from '../../data/users.json';
 import { register } from '../actions.js';
 import { invalidUser, validUser } from '../fakeUser.js';
 
-// One test per invalid user in users.json
+// One test per invalid user in users.j
 for (const name of Object.keys(users.invalid)) {
   test(`register rejects invalid user: ${name}`, async ({ page }) => {
     await register(page, invalidUser(name));
